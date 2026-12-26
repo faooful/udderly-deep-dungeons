@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Udderly Deep Dungeons</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A dungeon crawler about a small cow, a broken bell and a very long way down. Now open to playtesters.">
+<meta name="theme-color" content="#070b22">
+<meta property="og:type" content="website"><meta property="og:title" content="Udderly Deep Dungeons">
+<meta property="og:description" content="A dungeon crawler about a small cow, a broken bell and a very long way down.">
+<meta property="og:image" content="https://faooful.github.io/udderly-deep-dungeons/img/share.jpg"><meta property="og:url" content="https://faooful.github.io/udderly-deep-dungeons/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png"><link rel="preload" as="font" type="font/woff2" href="fonts/cut.woff2" crossorigin>
+<link rel="stylesheet" href="site.css"></head><body>
+<header class="hero">
+  <video id="film" poster="img/hero.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"><source src="film.mp4" type="video/mp4"></video>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Play music" title="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12-7.5z"/><path class="q" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/></svg></button>
+  <h1>Udderly Deep Dungeons</h1>
+  <div class="go"><p>A dungeon crawler about a small cow, a broken bell and a very long way down.</p><a class="btn" href="play.html">Play the test version</a></div>
+</header>
+<main>
+  <section class="ch" data-tune="town" style="--c:#ffc65a"><h2><i>01</i>The long table</h2>
+    <p>I lay supper for twenty. Every evening, same table, same cloth. People who are new to Hollowmere think there must be a party.</p>
+    <p>There used to be a bell. Nothing grand, a cowbell on a post, and at dusk somebody rang it and the whole herd came home. You could be three fields away with your head in a hedge and you would hear it and think, oh, supper.</p>
+    <p>Then the Hollow King reached up out of the ground and broke it. Eleven pieces, one for each floor above his own. He was a good king once, for eleven years. Nobody writes down the eleven years.</p></section>
+  <figure><img src="img/village.jpg" width="1920" height="1080" loading="lazy" alt="The village of Hollowmere from above: tiled cottages, a market stall, a vegetable patch and a cow in a blue wizard hat by the well."><figcaption>Hollowmere, at the top</figcaption></figure>
+  <section class="ch" data-tune="tide" style="--c:#7ff0e0"><h2><i>02</i>Nineteen name cards</h2>
+    <p>Nineteen went down to fetch the pieces. Clever ones, brave ones, one good dog. Each took a lantern. I made sandwiches.</p>
+    <p>I know they got a long way, because every so often something floats up the well. A page about a choir of eels. A note that says the lantern oil is under the third stone, and that if you are the third stone, they are sorry.</p>
+    <p>None of them came back up. I still put their cards out. It would be a poor thing to come home after all that and find nobody had set you a place.</p></section>
+  <figure><img src="img/tide.jpg" width="1920" height="1080" loading="lazy" alt="A flooded hall deep underground. Moonlight falls on a blue pool while horned skeletons wait on the far side."><figcaption>The Drowned Halls, floors 4 to 6</figcaption></figure>
+  <section class="ch" data-tune="gloam" style="--c:#c9b3ff"><h2><i>03</i>The twentieth plate</h2>
+    <p>This morning there was an apprentice at the well. Small. The hat was not. There was a lantern hanging off one horn, and the other horn was broken, and had been made into a sword, which I thought showed initiative.</p>
+    <p>I said it was twelve floors. I said the moon is down there, at the bottom, and it gets bigger the further you go, and nobody has ever explained that to my satisfaction.</p>
+    <p>The apprentice asked what was for supper.</p>
+    <p>So I have written out a twentieth card. I left the name blank. You can fill it in when you get back.</p></section>
+  <div class="pair"><figure><img src="img/ember.jpg" width="1920" height="1080" loading="lazy" alt="The hero and a pet beside a pool of cracked lava, with burning creatures closing in."><figcaption>The Emberworks, floors 7 to 9</figcaption></figure>
+  <figure><img src="img/gloam.jpg" width="1920" height="1080" loading="lazy" alt="A violet pool in the dark, ringed by armoured bones, with the huge moon showing below the bridge."><figcaption>The Gloam, floors 10 to 12</figcaption></figure></div>
+  <section class="test" id="playtest"><h2>Help test it</h2>
+    <p>The game is unfinished and we would like you to break it. You need the password from whoever sent you here.</p>
+    <dl><div><dt>Where it runs</dt><dd>In your browser, on a computer or a phone. Nothing to install. Turn the sound on.</dd></div>
+    <div><dt>What to do</dt><dd>Go down as far as you can. Twelve floors, new every time, with a cat or a dog for company.</dd></div>
+    <div><dt>What to tell us</dt><dd>Where you got stuck, where you got bored, and anything that looked wrong. Say which floor, and which phone or browser.</dd></div>
+    <div><dt>Your progress</dt><dd>Saved in the browser you play in. To move it to another device, copy the save code in Settings.</dd></div></dl>
+    <a class="btn" href="play.html">Play the test version</a></section>
+</main>
+<footer>Udderly Deep Dungeons. A game in progress.</footer>
+<script>{
+  const film = document.getElementById('film'), b = document.getElementById('sound'), A = {}; let on = false, now = 'title', timer;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { film.removeAttribute('autoplay'); film.pause(); }
+  const tune = n => { if (!A[n]) { A[n] = new Audio(`music/${n}.mp3`); A[n].loop = true; A[n].volume = 0; } return A[n]; };
+  // cross-fade towards the tune of the chapter being read
+  const fade = () => { clearInterval(timer); timer = setInterval(() => { let busy = false; for (const [n, a] of Object.entries(A)) { const to = on && n === now ? .6 : 0, v = a.volume + Math.sign(to - a.volume) * Math.min(.03, Math.abs(to - a.volume)); a.volume = v; if (v !== to) busy = true; else if (!v) a.pause(); } if (!busy) clearInterval(timer); }, 50); };
+  const set = () => { if (on) tune(now).play().catch(() => { on = false; show(); }); fade(); };
+  const show = () => { b.setAttribute('aria-pressed', on); b.ariaLabel = b.title = on ? 'Pause music' : 'Play music'; };
+  b.onclick = () => { on = !on; show(); set(); };
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const n = e.target.dataset.tune || 'title'; if (n !== now) { now = n; if (on) set(); } } }, { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.hero,[data-tune]').forEach(e => io.observe(e));
+  document.addEventListener('visibilitychange', () => { if (!on) return; if (document.hidden) for (const a of Object.values(A)) a.pause(); else set(); });
+}</script></body></html>
