@@ -20,7 +20,7 @@ p{margin:0 0 1.1em;text-wrap:pretty}img{display:block;width:100%;height:auto}
 .say h2{font-size:clamp(38px,5.6vw,62px);margin-bottom:.4em}h3{font:700 clamp(29px,3vw,38px)/1.05 Cut,Georgia,serif;color:var(--fire);margin:0 0 .4em;text-wrap:balance}
 .say p:last-child,article p,.test>p{margin-bottom:0}
 .goal{padding:clamp(56px,8vw,100px) 0 clamp(80px,11vw,150px)}.goal .say>p{font-size:clamp(20px,1.8vw,23px)}.goal ol{list-style:none;margin:0;padding:0}.goal h3{font-size:clamp(34px,3.8vw,50px)}.goal li:nth-child(even) article{grid-template-columns:1fr 1.65fr}.goal li:nth-child(even) .clip{order:2}
-.bell{display:block;height:clamp(300px,32vw,430px);width:auto;margin:0 auto}.bell path{fill:#1a1a30;stroke:#8b7863;stroke-width:.7;stroke-dasharray:3 2.2}.bell.on path{animation:piece .5s calc(var(--i)*.22s + .2s) both}@keyframes piece{45%{fill:#fff3d6;stroke:#fff3d6}to{fill:#d99a3e;stroke:#ffe3a0;stroke-dasharray:none}}@media(prefers-reduced-motion:reduce){.bell path{fill:#d99a3e;stroke:#ffe3a0;stroke-dasharray:none}.bell.on path{animation:none}}
+.bell{display:block;height:clamp(150px,15vw,200px);width:auto;margin:0 auto 26px}.bell path{fill:#1a1a30;stroke:#8b7863;stroke-width:.7;stroke-dasharray:3 2.2}.bell.on path{animation:piece .5s calc(var(--i)*.45s + .3s) both}@keyframes piece{45%{fill:#fff3d6;stroke:#fff3d6}to{fill:#d99a3e;stroke:#ffe3a0;stroke-dasharray:none}}@media(prefers-reduced-motion:reduce){.bell path{fill:#d99a3e;stroke:#ffe3a0;stroke-dasharray:none}.bell.on path{animation:none}}
 video.clip{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0c1130}
 .wide .clip{margin-top:44px;height:min(56.25vw,88vh);aspect-ratio:auto;-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
 .arms{padding-top:clamp(70px,10vw,130px)}#arm{max-width:1120px;margin:44px auto 0;padding:0 24px}#armd{text-align:center;margin:18px auto 0;max-width:34em;min-height:1.6em}
@@ -35,9 +35,10 @@ figcaption{text-wrap:balance;position:absolute;z-index:1;left:0;right:0;bottom:1
 .cast{padding-top:clamp(80px,11vw,150px)}.cast>img{margin:36px 0 clamp(64px,9vw,120px);min-height:280px;object-fit:cover;-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000)}.cast>img:last-child{margin-bottom:0}
 .test{max-width:1000px;margin:0 auto;padding:clamp(72px,10vw,130px) 24px;text-align:center}.test h2{font-size:clamp(40px,6vw,64px);margin-bottom:.4em}.test>p{max-width:32em;margin-inline:auto}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px;margin:52px 0;text-align:left}dt{font:700 27px/1.1 Cut,Georgia,serif;color:var(--fire);margin-bottom:6px}dd{margin:0;line-height:1.5}
+.again{padding-top:clamp(80px,11vw,150px)}.again dl{max-width:1120px;margin:48px auto 0;padding:0 24px;grid-template-columns:repeat(3,1fr)}
 footer{padding:28px 24px max(36px,env(safe-area-inset-bottom));text-align:center;font-size:17px;color:#9d97a8}
 @media(max-width:860px){article,article:nth-of-type(even),.goal li:nth-child(even) article{grid-template-columns:1fr;gap:20px}article:nth-of-type(even) .clip,.goal li:nth-child(even) .clip{order:0}.tabs{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:700px){body{font-size:19px}dl{grid-template-columns:1fr;gap:26px}.hero h1{font-size:clamp(50px,16.5vw,84px)}.hero video{object-position:77% 60%}.door{background-position:center,77% 55%}
+@media(max-width:700px){body{font-size:19px}dl,.again dl{grid-template-columns:1fr;gap:26px}.hero h1{font-size:clamp(50px,16.5vw,84px)}.hero video{object-position:77% 60%}.door{background-position:center,77% 55%}
 #arm,article{padding:0}#armd,article>div{padding:0 24px}#armd{min-height:4.8em}.tabs{padding:0 12px;grid-template-columns:repeat(3,1fr);margin-top:4px}.wide .clip{height:62vw}.worlds{gap:4px}.worlds figure:first-child img{height:62vw}.worlds figcaption{font-size:16px;bottom:8px}}
 /* the door */
 .door{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center;background:linear-gradient(#070b2280,#070b22c0),url(img/hero.jpg) 66% 55%/cover}
