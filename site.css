@@ -57,3 +57,5 @@ footer{padding:28px 24px max(36px,env(safe-area-inset-bottom));text-align:center
 .filmed{max-width:1280px;margin:52px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px 40px}.filmed figure{margin:0}.filmed figure:nth-child(even) .fr::after{transform:scaleX(-1)}.filmed figure:nth-child(3n) .fr::after{transform:rotate(180deg)}.filmed figcaption{position:static;text-align:left;text-shadow:none;font-size:inherit;padding:12px 2.6% 0;line-height:1.5}.filmed figure::after{content:none}.filmed b{display:block;font:700 30px/1.1 Cut,Georgia,serif;color:var(--fire);margin-bottom:6px}
 @media(max-width:700px){.filmed{grid-template-columns:1fr;padding:0;gap:36px}.filmed figcaption{padding:12px 24px 0}}
 @media(min-width:701px){.lands dl{max-width:1280px;gap:34px 40px;padding:0 40px}}
+.three{grid-template-columns:repeat(3,1fr);max-width:1120px;gap:36px 28px}.arms{padding-bottom:clamp(80px,11vw,150px)}.goal{padding-bottom:clamp(40px,5vw,70px)}
+@media(max-width:700px){.three{grid-template-columns:1fr}}
