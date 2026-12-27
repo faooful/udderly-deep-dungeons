@@ -54,3 +54,6 @@ footer{padding:28px 24px max(36px,env(safe-area-inset-bottom));text-align:center
 .door form{width:min(400px,100%)}.door h1{font-size:clamp(44px,11vw,62px);margin-bottom:.35em}.door p{line-height:1.4;text-shadow:0 1px 6px #070b22}
 .door label{display:block;text-align:left;font-weight:700;margin-bottom:6px}.door input{width:100%;height:56px;padding:0 16px 3px;font:500 22px Body,Georgia,serif;color:var(--soot);background:var(--bone);border:0;border-radius:0}
 .door .btn{width:100%;margin-top:12px}.door #msg{min-height:2.8em;margin:14px 0 0;color:var(--pale)}.door a{color:var(--pale)}
+.filmed{max-width:1280px;margin:52px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px 40px}.filmed figure{margin:0}.filmed figure:nth-child(even) .fr::after{transform:scaleX(-1)}.filmed figure:nth-child(3n) .fr::after{transform:rotate(180deg)}.filmed figcaption{position:static;text-align:left;text-shadow:none;font-size:inherit;padding:12px 2.6% 0;line-height:1.5}.filmed figure::after{content:none}.filmed b{display:block;font:700 30px/1.1 Cut,Georgia,serif;color:var(--fire);margin-bottom:6px}
+@media(max-width:700px){.filmed{grid-template-columns:1fr;padding:0;gap:36px}.filmed figcaption{padding:12px 24px 0}}
+@media(min-width:701px){.lands dl{max-width:1280px;gap:34px 40px;padding:0 40px}}
