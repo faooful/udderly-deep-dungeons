@@ -1,0 +1,93 @@
+/* one continuous night: a single background from the hero to the last line, pictures that melt into it, words on top. Torn edges (torn.css) only on objects: labels, plates, posters */
+:root{--ink:#0b0a18;--teal:#12303a}
+body{background:#070b22}
+main{position:relative;isolation:isolate;overflow-x:clip;background:url(img/cuts.svg) 0 0/600px,linear-gradient(#070b22 0,#0b0b26 14%,#170b27 26%,#220b1f 38%,#180c1c 48%,#0b0d26 60%,#0b1a2e 74%,#0c2530 86%,#0a1a2a 94%,#070b22)}
+main>section{position:relative;max-width:none!important;margin:0!important;padding:clamp(50px,5.5vw,96px) 0}
+main>.goal{padding-top:clamp(40px,5vw,70px)}
+/* headings */
+.k{font:700 19px/1 Body,Georgia,serif;color:var(--bone);opacity:.8;margin:0 0 14px!important}
+.say h2,.tell h2,.test h2{font-size:clamp(46px,8vw,124px);line-height:.94;transform:rotate(-2deg);margin-bottom:.34em}
+.say{max-width:1240px;position:relative;z-index:2}.say>p:not(.k){max-width:33em;margin-inline:auto;font-size:clamp(20px,1.600vw,24px)}
+mark{background:var(--fire);color:var(--soot);padding:0 .16em .08em;display:inline-block;clip-path:polygon(0 8%,28% 2%,64% 7%,100% 0,98.500% 52%,100% 95%,70% 99%,35% 94%,1.500% 100%,1% 55%);transform:rotate(1.500deg)}
+.name{display:grid;justify-items:center}.sub{font:700 clamp(25px,3.3vw,50px)/1 Cut,Georgia,serif;color:var(--soot);background:var(--fire);margin:clamp(10px,1.4vw,20px) 0 0;padding:.12em .5em .24em;transform:rotate(-1.600deg);clip-path:polygon(0 9%,22% 2%,58% 8%,100% 0,99.300% 48%,100% 94%,72% 100%,31% 94%,.7% 100%,.6% 50%)}
+/* a picture that melts into the page: --side fades one side away, top and bottom always fade */
+.pic{--side:linear-gradient(#000,#000);-webkit-mask:var(--side),linear-gradient(#0000,#000 20%,#000 76%,#0000);-webkit-mask-composite:source-in;mask:var(--side),linear-gradient(#0000,#000 20%,#000 76%,#0000);mask-composite:intersect}
+.pic .clip{width:100%;height:100%;aspect-ratio:auto;margin:0;background:none}
+/* the goal: three scenes that run into each other, side to side */
+.goal article.scene,.goal li:nth-child(even) article.scene{display:block;position:relative;max-width:none;margin:0;padding:0;height:52vw}
+.goal li{position:relative}.goal li+li{margin-top:-11vw}.goal ol{margin-top:-3vw}
+.scene .pic{position:absolute;inset:0 16vw 0 0;order:0!important;--side:linear-gradient(90deg,#000 56%,#0000 97%)}.goal li:nth-child(even) .pic{inset:0 0 0 16vw;--side:linear-gradient(270deg,#000 56%,#0000 97%)}
+.scene>div:not(.pic){position:absolute;z-index:2;right:5vw;top:50%;width:33vw;transform:translateY(-50%);padding:0}.goal li:nth-child(even) .scene>div:not(.pic){right:auto;left:5vw}
+.scene h3{font-size:clamp(48px,6.700vw,118px);line-height:.88;color:var(--pale);transform:rotate(-2deg);text-shadow:0 5px 0 #0008,0 0 40px #0b0a18}.goal li:nth-child(even) h3{transform:rotate(1.500deg)}
+.scene p{font-size:clamp(20px,1.700vw,26px);line-height:1.45;color:var(--pale);text-shadow:0 0 14px #0b0a18,0 0 5px #0b0a18}
+/* the two ways: one picture cut on a slant */
+.ways .say{margin-bottom:-5vw}.ways{padding-bottom:0!important}
+.split{position:relative;display:grid;grid-template-columns:1fr 1fr;height:min(100vh,64vw);min-height:640px;-webkit-mask:linear-gradient(#0000,#000 22%,#000 72%,#0000);mask:linear-gradient(#0000,#000 22%,#000 72%,#0000)}
+.split figure{--c:#8a4309;position:relative;overflow:hidden;margin:0 -5.4vw 0 0;clip-path:polygon(0 0,100% 0,calc(100% - 11vw) 100%,0 100%)}.split figure:nth-child(2){--c:#3d2272;margin:0 0 0 -5.4vw;clip-path:polygon(11vw 0,100% 0,100% 100%,0 100%)}
+.split figure::before,.split figure::after{content:none}.split figure>div,.split .clip{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto}.split .clip{transition:transform .8s}.split figure:hover .clip{transform:scale(1.040)}
+.split figure>div::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 24%,color-mix(in srgb,var(--c) 88%,#000) 74%,#170b27)}
+.split figcaption{position:absolute;inset:auto 0 0 0;padding:0 14vw 13% 5vw;text-align:left;font-size:clamp(20px,1.600vw,25px);line-height:1.45;color:var(--pale);text-shadow:0 2px 0 #0006}.split figure:nth-child(2) figcaption{padding:0 4vw 13% 13vw}
+.split b{display:block;font:700 clamp(64px,9vw,158px)/.84 Cut,Georgia,serif;color:var(--pale);margin-bottom:18px;transform:rotate(-2deg);transform-origin:0 100%;text-shadow:0 5px 0 #0007}.split .btn{display:flex;width:max-content;margin-top:20px;background:var(--pale);font-size:23px;min-height:60px}.split .btn:hover{background:#fff}
+/* fight: the heading lies on the top of the picture, the weapons on the bottom of it */
+.arms .say{margin-bottom:-6vw}.arms #arm{max-width:none;padding:0;margin:0}#arm .pic{height:min(60vw,96vh)}
+#armd{position:relative;z-index:2;font-size:clamp(21px,2vw,30px);line-height:1.35;max-width:26em;margin:-13vw auto 0;padding:0 24px;min-height:2.7em;color:var(--pale);text-shadow:0 0 14px #0b0a18,0 0 5px #0b0a18,0 2px 0 #0008}
+.tabs{position:relative;z-index:2;max-width:1560px;margin-top:22px;padding:0 3vw;gap:10px}.tabs img{width:min(7vw,108px);height:min(7vw,108px)}.tabs button{font-size:21px;padding:14px 4px 16px;color:var(--pale)}
+/* torn plates */
+.filmed.three figcaption,.items figcaption{position:relative;isolation:isolate}
+.filmed.three figcaption::before,.items figcaption::before{content:"";position:absolute;inset:0;z-index:-2;background:#d8c9a6;clip-path:var(--t1)}
+.filmed.three figcaption::after,.items figcaption::after{content:"";position:absolute;inset:5px;z-index:-1;background:url(img/cuts.svg) 0 0/600px,var(--c,var(--teal));clip-path:var(--t2)}
+.filmed.three{max-width:none;padding:0 2vw;gap:0;margin-top:clamp(70px,6vw,110px);align-items:start}.three figure{position:relative;overflow:visible;margin:0}
+.three figure:nth-child(1){--c:#1d3f86;transform:rotate(-2deg)}.three figure:nth-child(2){--c:#7a4508;transform:rotate(1.400deg);margin:6vw -2.500vw 0;z-index:2}.three figure:nth-child(3){--c:#27603a;transform:rotate(-1.200deg);margin-top:1vw}
+.filmed.three figcaption{font-size:clamp(19px,1.500vw,23px);margin:-34px 10% 0 6%;padding:26px 32px 32px;z-index:2;color:var(--pale)}.three b,.items b{font-size:clamp(38px,4.200vw,68px)!important;line-height:.95!important;color:var(--pale)!important}
+/* gear */
+.desk{display:grid;grid-template-columns:minmax(330px,33vw) 1fr;gap:2vw;align-items:center}.desk .say{text-align:left;padding:0 0 0 5vw;margin:0}.desk .say h2{font-size:clamp(50px,6.600vw,116px);transform-origin:0 50%}
+.desk .wide .fr{width:calc(100% + 3vw);max-width:none;margin:0;transform:rotate(1.200deg)}.kit{padding-bottom:0!important}
+.items{position:relative;z-index:2;max-width:1560px;padding:0 5vw;gap:7vw;margin-top:-2vw;align-items:start}.items figure{position:relative;isolation:isolate;overflow:visible}
+.items figure::before{content:"";position:absolute;z-index:-3;left:50%;top:0;width:150%;aspect-ratio:1;transform:translate(-50%,-4%);background:var(--c);clip-path:var(--star)}
+.items img{width:96%;margin:0 auto;transform:rotate(-2deg)}.items figure:nth-child(2) img{transform:rotate(1.500deg)}.items figure:nth-child(1){margin-top:3vw}.items figure:nth-child(2){margin-top:7vw}
+.items figure:nth-child(1){--c:#b32638}.items figure:nth-child(2){--c:#c9660a}.items figure:nth-child(3){--c:#27714a}
+.items figcaption{--c:#17131d;margin-top:10px;padding:22px 26px 26px;min-height:0;z-index:2;color:var(--pale);font-size:clamp(19px,1.400vw,22px)}.items b{font-size:clamp(38px,3.800vw,60px)!important}
+/* the callings: the windows, angles, light and words are the game's (callings.css); only their size and the room around them are the page's */
+.callings{padding:clamp(110px,12vw,210px) 0 clamp(110px,12vw,210px)!important}
+.callings::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/window/world.jpg) 50% 50%/cover;-webkit-mask:linear-gradient(#0000,#000 24%,#000 74%,#0000);mask:linear-gradient(#0000,#000 24%,#000 74%,#0000)}@media(max-width:760px) and (orientation:portrait){.callings::before{background-image:url(img/window/world-phone.jpg)}}
+.callings .k,.callings h2{text-shadow:0 1px 6px #0e0b11cc}.callings .k{opacity:1}.callings mark{text-shadow:none}.pane img{max-width:none}
+.callings .church{display:block;min-height:0;padding:0;overflow:visible;z-index:0}.callings .church::after{display:none}
+.pane .say{max-width:none;padding:0;line-height:1.18}.pane .say h2{font-size:clamp(34px,3.600vw,58px);line-height:.9;transform:none}.told .hook{font-size:clamp(27px,2.900vw,46px)}.told .more{font-size:clamp(19px,1.600vw,25px)}
+.callings .told{text-align:center;padding:0 24px;margin-top:10px}
+@media(min-width:761px){.callings .church .panes{--ww:min(19vw,400px);margin:calc(var(--ww)*.2) 0 22px}}
+/* the ones who have the herds: a wall of posters, pasted over each other */
+.lands{padding-top:0!important}.foes{display:grid;grid-template-columns:1.120fr 1fr;grid-auto-rows:1vw;gap:0 .8vw;margin-top:7vw}
+.foes figure{position:relative;isolation:isolate;margin:0;display:flex;align-items:flex-end;overflow:visible}
+.foes figure::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#0000 35%,var(--d) 96%),url(img/cuts.svg) 0 0/420px,var(--p) 50% 40%/cover,var(--c);background-blend-mode:normal,normal,luminosity,normal;clip-path:var(--t3)}.foes figure::after{content:none}
+.foes .who{position:absolute;z-index:-1;left:50%;bottom:21%;width:auto;height:88%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 14px 0 #0004)}
+.foes figcaption{position:static;padding:0 4vw 44px;font-size:clamp(21px,1.900vw,29px);line-height:1.35;color:var(--pale);text-shadow:0 2px 0 #0007;text-align:left}
+.foes small{display:table;font:700 clamp(18px,1.500vw,24px)/1 Body,Georgia,serif;background:var(--soot);padding:.3em .6em .42em;margin-bottom:12px;transform:rotate(-2deg);text-shadow:none;clip-path:polygon(0 8%,40% 0,100% 6%,99% 95%,55% 100%,1% 92%)}
+.foes b{display:block;font:700 clamp(58px,8vw,146px)/.86 Cut,Georgia,serif;color:var(--pale);margin-bottom:10px;transform:rotate(-2deg);transform-origin:0 100%;text-shadow:0 4px 0 #0008}
+.foes .cheese,.foes .rennet,.foes .brine{grid-column:1;margin-left:-1.500vw}.foes .shuck,.foes .heather,.foes .moth{grid-column:2;margin-right:-1.500vw}
+.cheese{grid-row:1/span 50;--c:#f0a316;--d:#8a3d06;--p:url(clips/gorge.jpg);transform:rotate(-1.300deg)}.shuck{grid-row:10/span 54;--c:#7a4be0;--d:#2a1263;--p:url(clips/moor.jpg);transform:rotate(1.500deg)}
+.rennet{grid-row:51/span 46;--c:#86b82a;--d:#264a0c;--p:url(clips/fen.jpg);transform:rotate(1.100deg)}.heather{grid-row:64/span 46;--c:#3d9be6;--d:#0f3e78;--p:url(clips/coos.jpg);transform:rotate(-1.200deg)}
+.brine{grid-row:97/span 48;--c:#17b3a0;--d:#07514f;--p:url(clips/salt.jpg);transform:rotate(-1deg)}.moth{grid-row:110/span 48;--c:#f0629b;--d:#7c1650;--p:url(clips/oxbow.jpg);transform:rotate(1.300deg)}
+.foes .brine .who,.foes .heather .who,.foes .rennet .who{height:auto;width:88%;bottom:25%}.foes .moth .who{height:auto;width:84%;bottom:40%}.foes .moth b{font-size:clamp(54px,7vw,124px)}
+/* phone and test */
+.mobile{display:grid!important;padding:0 6vw clamp(50px,6vw,100px)!important;grid-template-columns:auto 1fr;gap:7vw;align-items:center}.mobile .phone{width:clamp(300px,31vw,480px);margin:-9vw 0 0;transform:rotate(-4deg);z-index:2}
+.tell h2{font-size:clamp(56px,8.400vw,140px)}.tell p{font-size:clamp(20px,1.800vw,27px);max-width:24em}.qr{width:clamp(150px,13vw,200px)}
+.test{text-align:center;padding-inline:max(24px,calc(50% - 520px))!important}.test dl{text-align:left}
+@media(max-width:900px){.desk{grid-template-columns:1fr;gap:30px}.desk .say{padding:0 24px;text-align:center}.desk .say h2{transform-origin:50% 50%}.desk .wide .fr{width:112vw;margin:0 -2vw}.items{margin-top:60px}}
+@media(max-width:700px){
+main>section{padding:44px 0}.goal ol{margin-top:0}
+.goal article.scene,.goal li:nth-child(even) article.scene{height:auto}.scene .pic,.goal li:nth-child(even) .pic{position:relative;inset:auto;height:112vw;--side:linear-gradient(#000,#000)}.goal li+li{margin-top:-6vw}
+.scene>div:not(.pic),.goal li:nth-child(even) .scene>div:not(.pic){position:relative;inset:auto;width:auto;transform:none;padding:0 26px;margin-top:-25vw}.scene h3{font-size:15.500vw}
+.ways .say{margin-bottom:-16vw}.split{grid-template-columns:1fr;height:auto;min-height:0;-webkit-mask:linear-gradient(#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(#0000,#000 12%,#000 88%,#0000)}
+.split figure,.split figure:nth-child(2){margin:0;height:165vw;max-height:780px;clip-path:polygon(0 0,100% 0,100% calc(100% - 15vw),0 100%)}.split figure:nth-child(2){margin-top:-14.500vw;clip-path:polygon(0 15vw,100% 0,100% 100%,0 100%)}
+.split figcaption,.split figure:nth-child(2) figcaption{padding:0 24px 25vw}.split b{font-size:20vw}
+.arms .say{margin-bottom:-12vw}#arm .pic{height:112vw}#armd{margin-top:-22vw;padding:0 26px;min-height:4em}.tabs{padding:0 12px}.tabs img{width:78px;height:78px}
+.filmed.three{padding:0;gap:0}.three figure:nth-child(n){margin:0}.three figure:nth-child(n+2){margin-top:18px}.three .fr{margin-inline:-6px}.filmed.three figcaption{margin:-30px 24px 0 30px;padding:24px 28px 30px}
+.items{gap:54px;padding:0 20px}.items figure:nth-child(n){margin-top:0}.items figure,.items img{max-width:372px}.items figure::before{width:122%}
+.foes{display:block;margin-top:110px}.foes figure:nth-child(n){margin:0 -8px;height:118vw}.foes figure+figure{margin-top:-5vw!important}.foes figure:nth-child(even){z-index:1}.foes figcaption{padding:0 28px 13vw}.foes .who:nth-child(n){height:auto;width:80%;bottom:33%}.foes .shuck .who{width:72%}.foes .moth .who,.foes .brine .who{bottom:42%;width:84%}
+.mobile{grid-template-columns:1fr;gap:40px;padding-inline:20px!important}.mobile .phone{width:min(84vw,380px);margin:0 auto}}
+.scene .pic,#arm .pic{padding:0!important}
+.split{-webkit-mask:linear-gradient(#0000,#000 22%,#000 88%,#0000);mask:linear-gradient(#0000,#000 22%,#000 88%,#0000)}
+@media(min-width:701px){.rennet{grid-row:55/span 46}.brine{grid-row:101/span 48}.heather{grid-row:66/span 46}.moth{grid-row:113/span 47}.foes .rennet .who{width:78%}.foes .heather .who{width:80%}}
+@media(max-width:700px){.foes figure:nth-child(odd){transform:rotate(-2.500deg)}.foes figure:nth-child(even){transform:rotate(2.200deg)}}
+#arm .pic{-webkit-mask:linear-gradient(#0000,#000 20%,#000 60%,#0000 94%);mask:linear-gradient(#0000,#000 20%,#000 60%,#0000 94%)}
+.arms .say{margin-bottom:-3.5vw}.arms .say p{text-shadow:0 0 12px #0b0a18,0 0 5px #0b0a18}

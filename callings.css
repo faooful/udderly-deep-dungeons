@@ -1,0 +1,33 @@
+/* The choosing screen: four church windows. Fonts are the game's: Cut (Grenze Gotisch 700), Body (Grenze 500 and 700). */
+.church{position:relative;display:grid;align-content:center;justify-items:center;gap:14px;min-height:100%;padding:18px 22px 20px;box-sizing:border-box;overflow:hidden;color:#e9dbbd;font:500 19px/1.18 Body,serif;--blur:10px;--dim:.8;isolation:isolate}
+/* The world behind, blurred. The game blurs what is on screen: put .live on .church. A page puts <div class="world"> first inside .church and sets --world to the still. */
+.church.live{-webkit-backdrop-filter:blur(var(--blur)) brightness(var(--dim)) saturate(1.15);backdrop-filter:blur(var(--blur)) brightness(var(--dim)) saturate(1.15)}
+.church .world{position:absolute;z-index:-1;inset:-30px;background:var(--world) center/cover;filter:blur(var(--blur)) brightness(var(--dim)) saturate(1.15)}
+.church::after{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(#0a081400 45%,#0a081490 85%)}
+.church *{box-sizing:border-box}
+.church h1{position:relative;z-index:3;margin:0;font:700 40px/.95 Cut,serif;color:#fff3d6;text-align:center;text-shadow:0 2px 0 #13100f,0 0 14px #13100fcc}
+.panes{position:relative;display:flex;justify-content:center;gap:calc(var(--ww)*.13);width:100%;--ww:20vw}
+.church .panes{gap:calc(var(--ww)*.17);margin:calc(var(--ww)*.14) 0 18px;--ww:min(20vw,calc((100vh - 290px)*.4211))}
+/* The row bends round you: the outer windows stand nearest and turn in. The lit one steps out of the row and faces you. */
+.pane{--a:0deg;--z:0px;position:relative;display:flex;flex-direction:column;align-items:center;width:calc(var(--ww)*1.13);padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:perspective(1000px) translateX(var(--x,0px)) translateZ(var(--z)) rotateY(calc(var(--a) + var(--px,0)*5deg));transition:transform .65s cubic-bezier(.2,1.15,.35,1)}
+.pane:nth-child(1){--a:37deg;--z:44px}.pane:nth-child(2){--a:22deg;--z:-34px}.pane:nth-child(3){--a:-22deg;--z:-34px}.pane:nth-child(4){--a:-37deg;--z:44px}
+.pane:hover{--z:30px}.pane.on{--z:80px;z-index:2}.pane.on:nth-child(1){--a:13deg}.pane.on:nth-child(2){--a:7deg}.pane.on:nth-child(3){--a:-7deg}.pane.on:nth-child(4){--a:-13deg}
+.pane .win1{position:relative;width:var(--ww);aspect-ratio:320/760}
+.pane .stone{filter:drop-shadow(0 14px 22px #07050caa);position:absolute;left:-10.6%;top:-5.4%;width:121.2%;height:110.8%}
+.pane .glass{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.7) saturate(.95);transition:filter .7s}
+.pane .glow{position:absolute;inset:-9%;width:118%;height:118%;filter:blur(30px) saturate(1.5) brightness(1.5);opacity:.22;transition:opacity .7s;mix-blend-mode:screen;pointer-events:none}
+.pane .ray{position:absolute;left:4%;top:52%;width:92%;height:88%;opacity:0;transform-origin:50% 0;transform:perspective(500px) rotateX(-38deg) scaleX(1.15);filter:blur(16px) saturate(1.5);-webkit-mask:linear-gradient(#0000,#000a 34%,#0000 96%);mask:linear-gradient(#0000,#000a 34%,#0000 96%);mix-blend-mode:screen;transition:opacity .9s;pointer-events:none}
+.pane:hover .glass,.pane:focus-visible .glass{filter:brightness(.92) saturate(1.05)}.pane:hover .glow{opacity:.45}
+.pane.on .glass{filter:brightness(1.16) saturate(1.12);animation:sun 7s ease-in-out infinite}.pane.on .glow{opacity:1}.pane.on .ray{opacity:.85}
+.pane:focus-visible{outline:none}.pane:focus-visible h2{text-decoration:underline;text-underline-offset:5px}
+@keyframes sun{50%{filter:brightness(1.02) saturate(1.08)}}
+.pane .say,.told{text-shadow:0 1px 0 #13100f,0 0 8px #13100f,0 0 3px #13100f}
+.pane .say{position:relative;margin-top:calc(var(--ww)*.13);white-space:nowrap}
+.pane h2{margin:0 0 5px;font:700 38px/.9 Cut,serif;color:#e9dbbd;transition:color .4s}.pane.on h2{color:var(--c)}
+.told{flex:1;min-height:58px;text-align:left}.told p{margin:0;text-wrap:balance;animation:tell .45s}.told .hook{font-weight:700;color:var(--c);font-size:27px;line-height:1.05}.told .more{margin-top:4px;font-size:19px;color:#e9dbbd}
+@keyframes tell{0%{opacity:0;transform:translateY(8px)}}
+.choose{position:relative;z-index:3;display:flex;gap:12px;align-items:center;width:100%;max-width:calc(var(--ww,1000px)*4.6);max-width:1080px}
+@media(max-width:760px) and (orientation:portrait){.church{padding:16px 0 18px;gap:10px;align-content:space-evenly}.church h1{font-size:27px;white-space:nowrap}.church .panes{margin-bottom:0;justify-content:flex-start;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:-34px;padding:64px 16vw 0;--ww:min(60vw,calc((100dvh - 356px)*.4211))}.panes::-webkit-scrollbar{display:none}
+.church .pane{flex:0 0 68vw;width:68vw;scroll-snap-align:center;--a:-42deg;--z:-50px;--x:-7vw}.church .pane:has(~ .on){--a:42deg;--x:7vw}.church .pane.on{--a:0deg;--z:14px;--x:0px}.pane .say{margin:28px 0 14px}.pane:not(.on) .say{opacity:0}.choose{flex-wrap:wrap;justify-content:center;padding:0 16px;gap:10px 8px}.choose .btn{padding-left:15px;padding-right:15px}.told{flex:0 0 100%;text-align:center;min-height:84px}.told .hook{font-size:23px}.told .more{font-size:18px}}
+@media(max-height:480px){.church{padding:12px 16px 10px;gap:4px}.church h1{display:none}.church .panes{gap:5vw;margin:14px 0 6px;--ww:calc((100vh - 196px)*.4211)}.pane{width:calc(var(--ww)*1.3)}.pane .say{margin-top:12px}.pane h2{font-size:26px;margin:0}.told{min-height:44px}.told .hook{font-size:19px}.told .more{font-size:15.5px;line-height:1.1;margin:1px 0 0}.choose{max-width:760px}}
+@media(prefers-reduced-motion:reduce){.pane,.pane *{animation:none!important;transition:none!important}}
