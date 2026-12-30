@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="torn.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="callings.css"><link rel="stylesheet" href="look.css"></head><body>
 <header class="hero">
   <video id="film" poster="img/hero.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"><source src="film.mp4" type="video/mp4"></video>
+  <a class="new" href="changelog.html">Changelog</a>
   <button id="sound" type="button" aria-pressed="false" aria-label="Play music" title="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12-7.5z"/><path class="q" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/></svg></button>
   <div class="name"><h1>Udderworld</h1><p class="sub">An udderly deep adventure</p></div>
   <div class="go"><p>An action adventure about a small cow with a big job. Mend the bell, and bring the lost herds home.</p><p class="pick"><a class="btn" href="play.html?way=adventure">Adventure</a><a class="btn alt" href="play.html?way=speed">Speed run</a></p><p class="on">On your phone or your computer, right in the browser</p></div>
@@ -67,7 +68,7 @@ const row = document.querySelector('.panes'), w = wire(row, document.querySelect
     <div><dt>Your progress</dt><dd>Saved in the browser you play in. To move it to another device, open the Menu, then Move your save, and copy the code. On the other device, choose Bring a save.</dd></div></dl>
     <p class="pick"><a class="btn" href="play.html?way=adventure">Adventure</a><a class="btn alt" href="play.html?way=speed">Speed run</a></p></section>
 </main>
-<footer>Udderworld</footer>
+<footer>Udderworld<br><a href="changelog.html">Changelog</a></footer>
 <script>{
   const $ = q => document.querySelector(q), all = q => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion:reduce)').matches, film = $('#film'), b = $('#sound');
   // clips load and play only while they are on screen; with reduced motion they wait for a press
