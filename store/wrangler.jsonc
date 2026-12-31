@@ -1,0 +1,17 @@
+{
+  "name": "udderworld-codes",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  // the pages that may use the store, with a space between them
+  "vars": { "SITES": "https://udder.world https://www.udder.world" },
+  // no database id: Cloudflare makes the database the first time this is deployed
+  "d1_databases": [{ "binding": "DB", "database_name": "udderworld-codes" }],
+  // for one internet address, per minute
+  "ratelimits": [
+    { "name": "WRITES", "namespace_id": "7101", "simple": { "limit": 6, "period": 60 } },
+    { "name": "READS", "namespace_id": "7102", "simple": { "limit": 15, "period": 60 } }
+  ]
+}

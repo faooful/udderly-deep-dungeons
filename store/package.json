@@ -1,0 +1,7 @@
+{
+  "name": "udderworld-codes",
+  "private": true,
+  "description": "Keeps an Udderworld save for seven days under a short code",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
+  "devDependencies": { "wrangler": "4.177.0" }
+}
