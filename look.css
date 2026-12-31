@@ -99,3 +99,4 @@ main>section{padding:44px 0}.goal ol{margin-top:0}
 @media(max-width:1000px){.both .how{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.both .screens{width:auto;padding:0;display:grid}.both .phone{position:relative;order:-1;right:auto;bottom:auto;width:min(80vw,360px);margin:0 auto;z-index:1;transform:rotate(-2deg)}.both .fr.pc{margin:-34px 4px 0;transform:rotate(1.5deg)}.both .how{grid-template-columns:1fr;text-align:center;margin-top:44px}.hero .on{font-size:min(5.1vw,22px);gap:9px;white-space:nowrap}.hero .on svg{width:34px}}
 @media(max-width:700px),(hover:none) and (pointer:coarse){.both .scan{display:none}.both .how{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.both>.pick{display:flex;justify-content:center;padding-top:40px}}
+.test .pick{max-width:none}
