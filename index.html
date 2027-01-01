@@ -73,7 +73,7 @@ const row = document.querySelector('.panes'), w = wire(row, document.querySelect
     <div><dt>Your progress</dt><dd>It's saved in the browser you play in. To move it, open the Menu, choose Move your save and copy the code. On your other device, paste it under Bring a hero here.</dd></div></dl>
     <p class="pick"><a class="btn" href="play.html?way=adventure">Adventure</a><a class="btn alt" href="play.html?way=speed">Speed run</a></p></section>
 </main>
-<footer>© 2026 Udderworld. All rights reserved.<br><a href="changelog.html">Changelog</a></footer>
+<footer>© 2026 Udderworld. All rights reserved.<br><a href="changelog.html">Changelog</a><br><small id="counted"><span>We count visits and play time, never names.</span> <button type="button" style="all:unset;cursor:pointer;text-decoration:underline;padding:.6em .3em">Don't count me</button></small></footer>
 <script>{
   const $ = q => document.querySelector(q), all = q => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion:reduce)').matches, film = $('#film'), b = $('#sound');
   // clips load and play only while they are on screen; with reduced motion they wait for a press
@@ -96,4 +96,4 @@ const row = document.querySelector('.panes'), w = wire(row, document.querySelect
   const set = () => { show(); if (on) tune(now).play().catch(() => { on = false; show(); }); fade(); };
   b.onclick = () => { on = !on; set(); };
   document.addEventListener('visibilitychange', () => { if (!on) return; if (document.hidden) for (const a of Object.values(A)) a.pause(); else set(); });
-}</script></body></html>
+}</script><script src="stats.js" defer></script></body></html>
