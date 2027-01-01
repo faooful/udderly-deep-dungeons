@@ -17,7 +17,7 @@
   let me = null, back = false, visit = null;
   const who = () => { if (!me) { me = get('udder.visitor'); back = !!me; if (!me) put('udder.visitor', me = uuid7(Date.now())); } return me; };
   // a visit ends after half an hour of nothing, or after a day
-  const session = t => { if (!visit) try { visit = JSON.parse(get('udder.visit')); } catch {} if (!visit?.id || t - visit.last > 18e5 || t - visit.at > 828e5) visit = { id: uuid7(t), at: t }; visit.last = t; put('udder.visit', JSON.stringify(visit)); return visit.id; };
+  const session = t => { if (!visit) try { visit = JSON.parse(get('udder.visit')); } catch {} if (!visit?.id || t - visit.last > 18e5 || t - visit.at > 828e5) visit = { id: uuid7(t), at: t, from: from || '$direct', tags }; visit.last = t; put('udder.visit', JSON.stringify(visit)); return visit.id; };
 
   // ---------- sending ----------
   const ua = navigator.userAgent, phone = matchMedia('(pointer:coarse)').matches;
@@ -26,8 +26,8 @@
   let from = ''; try { from = new URL(document.referrer).hostname; } catch {} if (from === location.hostname) from = '';
   const tags = {}; for (const k of ['utm_source', 'utm_medium', 'utm_campaign']) if (q.get(k)) tags[k] = q.get(k).slice(0, 60);
   const send = (event, more = {}) => {
-    if (off()) return; const t = Date.now(), id = who();
-    const body = JSON.stringify({ api_key: KEY, event, distinct_id: id, timestamp: new Date(t).toISOString(), properties: { $process_person_profile: false, $session_id: session(t), $current_url: location.origin + location.pathname, $pathname: location.pathname, $host: location.hostname, $referring_domain: from || '$direct', $device_type: phone ? 'Mobile' : 'Desktop', $os: os, $browser: browser, $lib: 'udderworld', returning: back, ...tags, ...more } });
+    if (off()) return; const t = Date.now(), id = who(), sid = session(t); // where a visit came from stays with it from page to page
+    const body = JSON.stringify({ api_key: KEY, event, distinct_id: id, timestamp: new Date(t).toISOString(), properties: { $process_person_profile: false, $session_id: sid, $current_url: location.origin + location.pathname, $pathname: location.pathname, $host: location.hostname, $referring_domain: visit.from, $device_type: phone ? 'Mobile' : 'Desktop', $os: os, $browser: browser, $lib: 'udderworld', returning: back, ...visit.tags, ...more } });
     // sent as plain text, so the browser doesn't ask first and the last one still leaves when the page closes
     fetch(HOST + '/i/v0/e/', { method: 'POST', body, keepalive: true, credentials: 'omit' }).catch(() => {});
   };
