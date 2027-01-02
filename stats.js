@@ -35,7 +35,7 @@
   if (!/play/.test(location.pathname)) return;
 
   // ---------- the game ----------
-  const born = performance.now(), way = { adventure: 'story', speed: 'trial' }[q.get('way')] || '';
+  const born = performance.now(), way = { adventure: 'story', speed: 'trial', daily: 'daily' }[q.get('way')] || '';
   let ready = 0, stuck = 0, oops = 0, h = null, was = {}, secs = 0, last = born, lively = born, px = 0;
   for (const e of ['pointerdown', 'pointermove', 'keydown', 'touchmove']) addEventListener(e, () => { lively = performance.now(); }, { passive: true, capture: true });
   const look = () => ({ mode: { story: 'adventure', hard: 'hardcore', trial: 'speed run', daily: 'daily' }[h.mode] || 'adventure', floor: h.floor, deepest: h.maxFloor, level: h.lvl, weapon: h.eq?.weapon?.kind, calling: h.call?.k || 'none', trip: (h.lap || 0) + 1, hero_minutes: Math.round(h.time / 60) });
